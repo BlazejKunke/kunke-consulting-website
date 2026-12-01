@@ -77,8 +77,35 @@ and redirects. Any revival should improve on that.
 | `_gotcha` | hidden | honeypot, positioned off-screen; bots that fill it were meant to be dropped |
 
 On submit the button was disabled and relabelled "Wysyłanie…", then the browser was sent
-to `https://kunkeconsulting.pl/thank-you`. **`/thank-you` still exists** and is still
-excluded from `robots.txt`.
+to `https://kunkeconsulting.pl/thank-you`.
+
+### The confirmation page, retired 2026-12-01
+
+`/thank-you` outlived the form by four months. It was a `BaseLayout` page,
+`src/pages/thank-you.astro`, carrying the old design: a gradient hero, a "Co dalej?"
+three-step panel, three service cards and its own hand-written footer, in Polish and
+English on the same page. Nothing on the site ever linked to it — it was reachable only
+by submitting the form, and the form was gone — but it still greeted anyone who typed
+the URL with "Formularz został poprawnie przesłany". The four-day `/pkg/` form in
+November 2026 did not use it; that one swapped itself for a confirmation in place.
+
+It now 301s to the homepage from `public/_redirects`, and the six `Disallow: /thank-you`
+lines were taken out of `public/robots.txt` at the same time. Those lines were there to
+keep a thin confirmation page out of the index, but a disallowed URL cannot be crawled,
+so leaving them would have stopped search engines reading the new redirect. It also came
+out of `sitemapExcludedPaths` in `astro.config.mjs`, which no longer has anything to
+exclude for it.
+
+To recover the page:
+
+```bash
+git show a24452b:src/pages/thank-you.astro
+```
+
+A rebuilt form needs a confirmation page on the current design, not this one — see the
+two page families in `CLAUDE.md`. Netlify Forms can also show a confirmation without a
+separate page at all, which is what `/pkg/` did; see
+[`pkg-event-page.md`](pkg-event-page.md).
 
 ## Recovering the original file
 

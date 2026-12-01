@@ -94,6 +94,15 @@ https://kunkeconsulting.netlify.app/*  https://kunkeconsulting.pl/:splat  301!
 /ai-readiness-score  /  301!
 /ai-readiness-score/  /  301!
 
+# Form confirmation page, retired 2026-12-01. It existed to catch submissions
+# from ContactForm.astro, deleted in July 2026; nothing has sent a visitor here
+# since, yet the page still told anyone who arrived that their form had gone
+# through. The six robots.txt Disallow lines that used to cover it were removed
+# in the same change: with them in place a crawler could not read this 301.
+# See docs/contact-form-archive.md before rebuilding any form.
+/thank-you  /  301!
+/thank-you/  /  301!
+
 /us  /en/  301!
 /uk  /en/  301!
 /uk/  /en/  301!

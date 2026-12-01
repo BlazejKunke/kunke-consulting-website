@@ -154,7 +154,7 @@ in dark mode that token is the case-study panel's near-black green, and anything
 leaning on it as an accent turns invisible. [`docs/dark-mode.md`](docs/dark-mode.md)
 has the tokens, the reasoning and what extending it to the blog would take.
 
-**`BaseLayout` pages** — `privacy-policy`, `thank-you`, `availability`. These use
+**`BaseLayout` pages** — `privacy-policy` and `availability`. These use
 `BaseLayout.astro`, which supplies `global.css`, Inter from Google Fonts, SEO meta and
 the language switcher. This is the older look; it survives on utility pages where it
 does not matter. It is not a place to put anything a visitor is meant to convert on —
@@ -288,8 +288,8 @@ paragraphs in place for as long as their details and consents are kept.
 A `ContactForm.astro` wired to a Google Apps Script used to sit on the retired offer
 pages. It was deleted on 2026-07-27 once nothing rendered it, but the setup is written
 up in [`docs/contact-form-archive.md`](docs/contact-form-archive.md) — the endpoint, the
-field names, the honeypot, the `/thank-you` redirect, and the command to recover the
-original file from Git. Read that before ever rebuilding a form. Its endpoint and shared
+field names, the honeypot, and the command to recover the original file from Git. Read
+that before ever rebuilding a form. Its endpoint and shared
 secret were public for years, so both need rotating rather than reusing.
 
 A second form outlived the first: `/ai-readiness-score/` posted visitor emails to the
@@ -312,8 +312,8 @@ certificate's course name and dates, exposes no personal data and cannot enumera
 not "clean it up" alongside the contact-form one — they are different deployments.
 
 Social links are LinkedIn, YouTube and — despite what this file said until July 2026 —
-Facebook, pointing at Błażej's personal profile from `SiteFooter.astro`,
-`thank-you.astro` and the `sameAs` arrays in both homepages and `BaseLayout`. Whether it
+Facebook, pointing at Błażej's personal profile from `SiteFooter.astro` and the
+`sameAs` arrays in both homepages and `BaseLayout`. Whether it
 belongs on a business site is Blaze's call, not a thing to change silently.
 
 ## How we work
