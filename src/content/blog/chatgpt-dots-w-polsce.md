@@ -8,7 +8,6 @@ language: pl
 author: "Błażej Kunke"
 tags: ["ChatGPT", "Dots", "agenci AI", "OpenAI", "narzędzia AI"]
 heroImage: "/images/chatgpt-dots-w-polsce.jpg"
-heroImageFit: "contain"
 ---
 
 ChatGPT Dots pojawia się w płatnych planach osobistych i firmowych w Polsce. Co to oznacza w praktyce? Czym Dots różni się od ChatGPT i jak może Ci pomóc?

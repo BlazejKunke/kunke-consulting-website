@@ -23,6 +23,9 @@ const blog = defineCollection({
       heroImageFit: z.enum(['cover', 'contain']).default('cover'),
       translationKey: z.string().optional(),
       milestone: z.object({ people: z.number(), sessions: z.number() }).optional(),
+      // Pins the post to the featured slot of its language's blog index,
+      // overriding "newest first". Keep at most one pinned post per language.
+      featured: z.boolean().optional(),
     }),
 });
 

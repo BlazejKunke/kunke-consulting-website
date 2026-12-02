@@ -89,4 +89,5 @@ history as the safety net: a bad change gets reverted, not prevented.
 - `src/pages/blog/index.astro` (Polish) and `src/pages/en/blog/index.astro` (English) mirror each other — keep them in sync. Articles themselves are shared and live at `/blog/<slug>/` in both languages, rendered by `src/pages/blog/[slug].astro`.
 - Blaze chose homepage chrome over the design's own dark green PL/EN strip and four-column footer, so blog and homepage match. The design's newsletter block is left out until there is a list to sign people up to.
 - Posts carry a `category:` (`implementation` / `strategy` / `tools` / `practice`) that drives the index filter chips; `src/utils/blog.ts` maps it to Polish and English labels and falls back to a tag lookup when the field is missing.
+- The featured slot shows the newest post unless one carries `featured: true` in its frontmatter. Pin at most one post per language and pin both halves of a PL/EN pair; unpin when Blaze wants newest-first back.
 - Do not repeat the post title as an `# H1` in the markdown body — the title band already renders it, and a second H1 hurts SEO.

@@ -17,7 +17,10 @@ const posts = (await getCollection('blog'))
   .filter((post) => post.data.language === 'en')
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const [featured, ...rest] = posts;
+// `featured: true` in a post's frontmatter pins it to the featured slot;
+// without one, the newest post leads.
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const rest = posts.filter((post) => post !== featured);
 
 const toGridPost = (post: (typeof posts)[number]): GridPost => {
   const category = resolveCategory(post.data);

@@ -8,6 +8,7 @@ language: pl
 author: "Błażej Kunke"
 tags: ["AI", "warsztaty", "firmy rodzinne", "szkolenia AI", "praktyczne AI"]
 heroImage: "/images/warsztat-ai-firmy-rodzinne-2026-1.jpg"
+featured: true
 ---
 
 Dziękuję uczestnikom i ekipie [**Fundacji Firmy Rodzinne**](https://www.linkedin.com/company/fundacja-firmy-rodzinne/) za zaproszenie i możliwość poprowadzenia 26 listopada stacjonarnego warsztatu AI dla firm rodzinnych.

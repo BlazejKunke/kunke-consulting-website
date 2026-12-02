@@ -209,6 +209,10 @@ Blog posts live in `src/content/blog/` as Markdown, validated by Zod in
 - Required: `title`, `description`, `date`
 - Optional: `seoTitle`, `author`, `tags`, `category`, `heroImage`
 - `language` is `"pl"` or `"en"`, defaulting to `"pl"`
+- `featured: true` pins a post to the featured slot of its language's blog index;
+  without it the newest post leads. Keep at most one pinned post per language, and
+  pin both halves of a PL/EN pair. Pinned since 2026-12-02: the family business
+  workshop pair, because the newest post's screenshot read badly in that slot
 
 Collections use Astro's content layer: the collection declares a `glob` loader, and
 an entry is keyed by **`id`**, not the old `slug`. For these flat `.md` files `id` is

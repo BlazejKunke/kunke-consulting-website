@@ -8,7 +8,6 @@ language: en
 author: "Błażej Kunke"
 tags: ["ChatGPT", "Dots", "AI agents", "OpenAI", "AI tools"]
 heroImage: "/images/chatgpt-dots-w-polsce.jpg"
-heroImageFit: "contain"
 ---
 
 ChatGPT Dots is arriving in paid personal and business plans in Poland. What does that mean in practice? How is Dots different from ChatGPT, and how can it help you?

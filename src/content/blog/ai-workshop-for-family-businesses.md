@@ -8,6 +8,7 @@ language: en
 author: "Błażej Kunke"
 tags: ["AI", "workshops", "family businesses", "AI training", "practical AI"]
 heroImage: "/images/warsztat-ai-firmy-rodzinne-2026-1.jpg"
+featured: true
 ---
 
 Thank you to the participants and the team at [**Fundacja Firmy Rodzinne**](https://www.linkedin.com/company/fundacja-firmy-rodzinne/) (the Family Business Foundation) for inviting me to lead an in-person AI workshop for family businesses on November 26.
