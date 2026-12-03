@@ -8,7 +8,8 @@ category: "implementation"
 language: en
 author: "Błażej Kunke"
 tags: ["ChatGPT", "ChatGPT Business", "OpenAI", "AI implementation", "AI pilot"]
-heroImage: "/images/chatgpt-business-pilotaz.jpg"
+heroImage: "/images/chatgpt-business-kolaz.jpg"
+heroImageFit: contain
 ---
 
 OpenAI has extended its ChatGPT Business promotion to 7 December. New workspaces get double limits until the end of the year, and selected companies get the first month free, for up to five people. I cover the fine print below. First, the more important question: what should you do with that month?
@@ -45,4 +46,4 @@ Write to me: [info@kunkeconsulting.pl](mailto:info@kunkeconsulting.pl)
 - [Managing billing and seats in ChatGPT Business, OpenAI](https://help.openai.com/en/articles/8792536-manage-billing-on-chatgpt-team)
 - [ChatGPT Business pricing, OpenAI](https://openai.com/business/chatgpt-pricing/)
 
-Image: screenshot of an OpenAI email (Polish version).
+Image: screenshots of an OpenAI email and pricing page (Polish versions).
