@@ -36,7 +36,7 @@ export const availability = {
     '2026-12-16': 'unavailable',
     '2026-12-17': 'unavailable',
     '2026-12-18': 'unavailable',
-    '2026-12-19': 'partially-available',
+    '2026-12-19': 'unavailable',
     '2026-12-20': 'unavailable',
     '2026-12-21': 'unavailable',
     '2026-12-22': 'unavailable',
