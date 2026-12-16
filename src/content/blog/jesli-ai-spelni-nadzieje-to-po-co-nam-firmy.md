@@ -2,7 +2,7 @@
 translationKey: "if-ai-delivers-2026"
 title: "Jeśli AI spełni pokładane w niej nadzieje, to po co nam firmy?"
 seoTitle: "Jeśli AI spełni nadzieje, to po co nam firmy?"
-description: "Giganci, firmy kilkutysięczne, jednoosobowe czy bez ludzi? Eksperyment myślowy o tym, jak duża musi być firma, gdy AI obniża koszty zarządzania i zakupu usług."
+description: "A jeśli przyszłość będzie sprzyjać małym firmom bardziej niż gigantom?"
 date: 2026-12-16
 category: "strategy"
 language: pl

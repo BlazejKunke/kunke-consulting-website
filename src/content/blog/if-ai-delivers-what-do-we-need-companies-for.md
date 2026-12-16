@@ -2,7 +2,7 @@
 translationKey: "if-ai-delivers-2026"
 title: "If AI delivers on its promise - what do we need companies for?"
 seoTitle: "If AI delivers, what do we need companies for?"
-description: "Giants, thousands, one or zero: a thought experiment about how big a company needs to be if AI agents make both managing people and buying work cheaper."
+description: "What if the future favours small companies over giants?"
 date: 2026-12-16
 category: "strategy"
 language: en
