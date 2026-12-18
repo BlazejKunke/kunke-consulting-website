@@ -15,8 +15,8 @@ export const isAvailabilityProtectedDate = (date: string) => {
 };
 
 export const availability = {
-  updatedAt: '2026-12-17',
-  checkedAt: '2026-12-17T05:02:35.204Z',
+  updatedAt: '2026-12-18',
+  checkedAt: '2026-12-18T04:58:45.507Z',
   days: {
     '2026-12-01': 'unavailable',
     '2026-12-02': 'unavailable',
@@ -34,7 +34,7 @@ export const availability = {
     '2026-12-14': 'unavailable',
     '2026-12-15': 'unavailable',
     '2026-12-16': 'unavailable',
-    '2026-12-17': 'available',
+    '2026-12-17': 'unavailable',
     '2026-12-18': 'unavailable',
     '2026-12-19': 'unavailable',
     '2026-12-20': 'unavailable',
