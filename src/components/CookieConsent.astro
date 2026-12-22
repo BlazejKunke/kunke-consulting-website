@@ -1,26 +1,32 @@
 ---
+// Two views of one panel. On a first visit it is a short question with two
+// equal answers, small enough on a phone to leave the page's own email button
+// in view (the long version covered it on every phone size tried). Opened from
+// the footer it shows the full text, the current choice and how to withdraw.
 interface Props { lang?: 'pl' | 'en'; }
 const { lang = 'pl' } = Astro.props;
 const en = lang === 'en';
 ---
-<dialog class="kc-consent-panel" id="kc-consent" aria-labelledby="kc-consent-title" data-lang={lang}>
-  <div class="kc-consent-heading">
+<dialog class="kc-consent-panel kc-consent-brief" id="kc-consent" aria-labelledby="kc-consent-title" data-lang={lang}>
+  <div class="kc-consent-heading kc-consent-full">
     <h2 id="kc-consent-title">{en ? 'Your cookie choices' : 'Twoje ustawienia cookies'}</h2>
     <button type="button" data-cookie-close aria-label={en ? 'Close cookie settings' : 'Zamknij ustawienia cookies'}>×</button>
   </div>
-  <p>{en ? 'With your permission, Google Analytics helps us understand visits and improve the website. Advertising consent stays off. Your cookie choice and appearance preference are stored to remember your settings.' : 'Za Twoją zgodą Google Analytics pomaga nam analizować odwiedziny i ulepszać stronę. Zgoda na reklamę pozostaje wyłączona. Zapisujemy Twój wybór cookies i preferencję wyglądu, aby pamiętać ustawienia.'}</p>
-  <p class="kc-consent-status" aria-live="polite"></p>
+  <p class="kc-consent-ask">{en ? 'May we count visits with Google Analytics? No advertising.' : 'Czy możemy liczyć odwiedziny w Google Analytics? Bez reklam.'} <a href={en ? '/en/privacy-policy/' : '/privacy-policy/'}>{en ? 'Details' : 'Szczegóły'}</a></p>
+  <p class="kc-consent-full">{en ? 'With your permission, Google Analytics helps us understand visits and improve the website. Advertising consent stays off. Your cookie choice and appearance preference are stored to remember your settings.' : 'Za Twoją zgodą Google Analytics pomaga nam analizować odwiedziny i ulepszać stronę. Zgoda na reklamę pozostaje wyłączona. Zapisujemy Twój wybór cookies i preferencję wyglądu, aby pamiętać ustawienia.'}</p>
+  <p class="kc-consent-status kc-consent-full" aria-live="polite"></p>
   <div class="kc-consent-actions">
     <button type="button" data-cookie-choice="deny">{en ? 'Only necessary' : 'Tylko niezbędne'}</button>
-    <button type="button" data-cookie-choice="accept">{en ? 'Allow analytics' : 'Zezwól na analitykę'}</button>
-    <a href={en ? '/en/privacy-policy/' : '/privacy-policy/'}>{en ? 'Privacy policy' : 'Polityka prywatności'} →</a>
+    <button type="button" data-cookie-choice="accept"><span class="kc-consent-full">{en ? 'Allow analytics' : 'Zezwól na analitykę'}</span><span class="kc-consent-ask">{en ? 'Yes, allow' : 'Tak, zezwalam'}</span></button>
+    <a class="kc-consent-full" href={en ? '/en/privacy-policy/' : '/privacy-policy/'}>{en ? 'Privacy policy' : 'Polityka prywatności'} →</a>
   </div>
-  <p class="kc-consent-note">{en ? 'Change or withdraw consent anytime using Cookie settings in the footer.' : 'Zmień lub wycofaj zgodę w dowolnym momencie przez Ustawienia cookies w stopce.'}</p>
+  <p class="kc-consent-note kc-consent-full">{en ? 'Change or withdraw consent anytime using Cookie settings in the footer.' : 'Zmień lub wycofaj zgodę w dowolnym momencie przez Ustawienia cookies w stopce.'}</p>
 </dialog>
 <style is:global>
 .kc-consent-panel { box-sizing:border-box; position:fixed; inset:auto 16px 16px; margin:0 auto; width:min(760px, calc(100% - 32px)); max-height:85dvh; overflow:auto; padding:24px; border:1px solid #aeb8af; border-radius:18px; background:#faf9f6; color:#12201b; font:15px/1.55 'Helvetica Neue',Arial,sans-serif; box-shadow:0 12px 60px #0003; z-index:10000; text-align:left; }
 .kc-consent-panel:not([open]) { display:none; }
 .kc-consent-panel::backdrop { background:#071b1477; }
+.kc-consent-brief .kc-consent-full, .kc-consent-panel:not(.kc-consent-brief) .kc-consent-ask { display:none; }
 .kc-consent-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .kc-consent-heading h2 { margin:0; font-size:22px; color:inherit; }
 .kc-consent-heading button { border:0; background:none; color:inherit; font-size:28px; cursor:pointer; width:44px; height:44px; flex:none; }
@@ -34,7 +40,17 @@ const en = lang === 'en';
 :root[data-theme='dark'] .kc-consent-actions button { background:#c5a670; border-color:#c5a670; color:#0b0f0d; }
 :root[data-theme='dark'] .kc-consent-actions button:hover { background:#ddc392; border-color:#ddc392; }
 @media(prefers-reduced-motion:reduce) { .kc-consent-actions button { transition:none; } }
-@media(max-width:480px) { .kc-consent-panel { padding:18px; } .kc-consent-actions button { flex:1; } }
+.kc-consent-ask a { color:inherit; text-decoration:underline; }
+.kc-consent-brief { width:min(560px, calc(100% - 32px)); padding:18px 20px; }
+.kc-consent-brief .kc-consent-ask { margin-top:0; }
+.kc-consent-brief .kc-consent-actions { margin-top:0; }
+@media(max-width:480px) {
+  .kc-consent-panel { padding:18px; }
+  .kc-consent-actions button { flex:1; }
+  .kc-consent-brief { inset:auto 10px 10px; width:calc(100% - 20px); padding:14px 16px; border-radius:16px; font-size:14px; line-height:1.45; }
+  .kc-consent-brief .kc-consent-actions { gap:8px; flex-wrap:nowrap; }
+  .kc-consent-brief .kc-consent-actions button { padding:10px 8px; }
+}
 </style>
 <script is:inline>
 (function () {
@@ -50,6 +66,7 @@ const en = lang === 'en';
   function open() {
     opener = document.activeElement;
     if (panel.open) panel.close();
+    panel.classList.remove('kc-consent-brief');
     status();
     panel.showModal();
   }

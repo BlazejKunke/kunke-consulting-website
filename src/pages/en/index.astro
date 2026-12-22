@@ -72,13 +72,14 @@ const packages = [
     name: 'AI training',
     blurb: 'Two days of workshops, after which your team uses AI in their own work.',
     items: [
-      'Practical AI tools',
-      'Prompt engineering',
-      'Image, audio, video',
-      'Ethics, law, environment',
-      'PDF materials and a certificate'
+      'Day 1: basics and tools, then your own tasks',
+      'Day 2: work on your own task, with our help',
+      'Up to 16 people, at your office, 2 × 5 hours',
+      'Before: a talk about what your team does',
+      'After: PDF materials and a certificate'
     ],
-    price: 'from PLN 6,000 + VAT'
+    price: 'from PLN 6,000 + VAT',
+    note: 'for the whole group, not per person'
   },
   {
     tag: 'Tailored program',
@@ -712,6 +713,20 @@ const faqs = [
       transform: translateY(-2px);
     }
 
+    /* Side by side, the three cards share their rows, so the lists start and
+       the prices sit level however long one card's list gets. */
+    @media screen and (min-width: 901px) {
+      .kc-card {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+      }
+
+      .kc-card .kc-card-items {
+        margin-top: 0;
+      }
+    }
+
     .kc-card-tag {
       font-family: var(--kc-mono);
       font-size: 13px;
@@ -766,6 +781,13 @@ const faqs = [
       font-weight: 500;
       margin: 0;
       color: var(--kc-green);
+    }
+
+    .kc-price-note {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--kc-muted);
     }
 
     .kc-card-foot a {
@@ -2161,7 +2183,10 @@ const faqs = [
                 {pkg.items.map((item) => <li>{item}</li>)}
               </ul>
               <div class="kc-card-foot">
-                <p class="kc-price">{pkg.price}</p>
+                <div>
+                  <p class="kc-price">{pkg.price}</p>
+                  {pkg.note && <p class="kc-price-note">{pkg.note}</p>}
+                </div>
                 <a href={mailtoOffer} aria-label={`Ask about ${pkg.name}`}>Ask →</a>
               </div>
             </div>

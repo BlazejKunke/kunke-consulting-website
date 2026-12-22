@@ -22,6 +22,7 @@ Publish only day statuses, date-only protections and refresh timestamps. Event t
 
 - Every Sunday is unavailable.
 - Every December 20 through January 3, inclusive, is unavailable, across every year boundary.
+- Every Polish public holiday is unavailable (Blaze's decision, 22 December 2026). `src/utils/polishHolidays.ts` works the dates out for any year, Easter included, and `getAvailabilityStatus` applies them over whatever the snapshot says. The daily refresh needs no change and must not touch that rule.
 - Additional protections belong in availabilityProtectedRanges in src/content/availability.ts as inclusive ISO date ranges. Add, change or remove them only at Blaze's explicit request. Keep their reasons private. Preserve them on every refresh; an empty calendar does not cancel a protection.
 - Preserve isAvailabilityWorkingDay and isAvailabilityProtectedDate. Protected dates override calendar-derived entries in both month grids and the next-free-days summary.
 - Saturdays are unavailable when blocked, otherwise partially available; never fully available.

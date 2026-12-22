@@ -71,13 +71,14 @@ const packages = [
     name: 'Szkolenie AI',
     blurb: 'Dwa dni warsztatów, po których zespół używa AI w swojej pracy.',
     items: [
-      'Praktyczne narzędzia AI',
-      'Inżynieria promptu',
-      'Obraz, dźwięk, wideo',
-      'Etyka, prawo, środowisko',
-      'Materiały PDF i certyfikat'
+      'Dzień 1: podstawy i narzędzia, potem Wasze zadania',
+      'Dzień 2: praca nad własnym zadaniem, z naszą pomocą',
+      'Do 16 osób, u Was w firmie, 2 × 5 godzin',
+      'Przed szkoleniem: rozmowa o tym, co robi zespół',
+      'Po szkoleniu: materiały PDF i certyfikat'
     ],
-    price: 'od 6 000 zł + VAT'
+    price: 'od 6 000 zł + VAT',
+    note: 'za całą grupę, nie za osobę'
   },
   {
     tag: 'Program na miarę',
@@ -711,6 +712,20 @@ const faqs = [
       transform: translateY(-2px);
     }
 
+    /* Side by side, the three cards share their rows, so the lists start and
+       the prices sit level however long one card's list gets. */
+    @media screen and (min-width: 901px) {
+      .kc-card {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+      }
+
+      .kc-card .kc-card-items {
+        margin-top: 0;
+      }
+    }
+
     .kc-card-tag {
       font-family: var(--kc-mono);
       font-size: 13px;
@@ -765,6 +780,13 @@ const faqs = [
       font-weight: 500;
       margin: 0;
       color: var(--kc-green);
+    }
+
+    .kc-price-note {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--kc-muted);
     }
 
     .kc-card-foot a {
@@ -2162,7 +2184,10 @@ const faqs = [
                 {pkg.items.map((item) => <li>{item}</li>)}
               </ul>
               <div class="kc-card-foot">
-                <p class="kc-price">{pkg.price}</p>
+                <div>
+                  <p class="kc-price">{pkg.price}</p>
+                  {pkg.note && <p class="kc-price-note">{pkg.note}</p>}
+                </div>
                 <a href={mailtoOffer} aria-label={`Zapytaj o ${pkg.name}`}>Zapytaj →</a>
               </div>
             </div>
