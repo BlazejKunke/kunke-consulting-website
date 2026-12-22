@@ -131,6 +131,13 @@ https://kunkeconsulting.netlify.app/*  https://kunkeconsulting.pl/:splat  301!
 /blog/podejrzane-aplikacje-ktore-udaja-chatgpt  /blog/aplikacje-ktore-tylko-udaja-chatgpt/  301!
 /blog/podejrzane-aplikacje-ktore-udaja-chatgpt/  /blog/aplikacje-ktore-tylko-udaja-chatgpt/  301!
 
+# No index of case studies yet, only the one page. Temporary on purpose, so this
+# address can become a real page once there are two. See docs/case-study.md.
+/case-study  /  302!
+/case-study/  /  302!
+/en/case-study  /en/  302!
+/en/case-study/  /en/  302!
+
 # Localized missing-page response. Existing files shadow this non-forced rule.
 # Other missing paths use Astro's root /404.html automatically.
 /en/*  /en/404/index.html  404

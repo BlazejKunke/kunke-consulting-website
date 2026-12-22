@@ -1,0 +1,439 @@
+---
+// The PragmatIQ case study as a page: /case-study/pragmatiq/ and
+// /en/case-study/pragmatiq/. Both languages live in this one file, so a change
+// to one is next to the other.
+//
+// Every fact comes from the report PragmatIQ and ^Kunke Consulting published
+// together (public/Raport-AI-w-PragmatIQ.pdf and its English translation).
+// Nothing here may go further than that report does. The Polish text follows
+// the preview Blaze approved on 2026-12-22. See docs/case-study.md.
+import BlogShell from './BlogShell.astro';
+import { buildHreflangLinks } from '../utils/locales';
+
+interface Props { lang: 'pl' | 'en'; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const PUBLISHED = '2026-12-22';
+const CLIENT_POST = 'https://pragmatiq.pl/aktualnosci/wydalismy-raport-ai-w-pragmatiq';
+const path = en ? '/en/case-study/pragmatiq/' : '/case-study/pragmatiq/';
+const otherPath = en ? '/case-study/pragmatiq/' : '/en/case-study/pragmatiq/';
+const url = `https://kunkeconsulting.pl${path}`;
+
+// A one-letter Polish word must not end a line; bind it to the next one.
+const tidy = (text: string) => (en ? text : text.replace(/(?<=^|[\s(])([aiouwzAIOUWZ]) /g, '$1\u00a0'));
+
+type Result = 'success' | 'partial' | 'stopped';
+type Project = { team: string; text: string; result: Result };
+
+const copy = en
+  ? {
+      metaTitle: 'AI in a law firm: six months at PragmatIQ | ^Kunke Consulting',
+      description:
+        'Eight AI projects at the PragmatIQ law firm in Poznań, department by department: what worked, what did not, and why. Eleven people, May to October 2025.',
+      eyebrow: 'Case study · Law firm · 2025',
+      title: 'Six months of AI at the PragmatIQ law firm in Poznań',
+      lead: 'From May to October 2025, eleven people at a law firm tested where AI really helps. Eight projects: seven ended in success or partial success, one was not completed. We describe them all.',
+      numbersLabel: 'The project in numbers',
+      numbers: [
+        ['11', 'people on the team'],
+        ['8', 'projects'],
+        ['7', 'successful, some partly'],
+        ['6', 'months'],
+      ],
+      projectsTitle: 'What was built, department by department',
+      results: { success: 'success', partial: 'partial success', stopped: 'not completed' } as Record<Result, string>,
+      projects: [
+        { team: 'Finance', text: 'One tool compares card payments with documents and points out the missing ones. Another checks treasury and court fees against the accounting system.', result: 'success' },
+        { team: 'Accounting', text: 'AI as a second pair of eyes on calculations. It only worked with a newer model; earlier tests did not bring the expected results.', result: 'success' },
+        { team: 'Administration', text: 'M365 Buddy answers simple questions about Microsoft 365. Clearly fewer requests for help.', result: 'success' },
+        { team: 'Tax: tools', text: 'The team checked which AI tools people really use and picked two: NotebookLM and Perplexity.', result: 'success' },
+        { team: 'Corporate law', text: 'Checklists matched to the type of document, plus meeting notes and action points, with the participants’ consent.', result: 'success' },
+        { team: 'Marketing', text: 'Dozens of website visibility reports analysed at once, and advertising copy written faster.', result: 'success' },
+        { team: 'Tax: documents', text: 'The models made too many mistakes in template documents. We chose classic programming instead.', result: 'partial' },
+        { team: 'Partners: LinkedIn', text: 'The posts still sounded like AI, and that is a risk to the firm’s reputation. The firm will look for other uses in this area.', result: 'stopped' },
+      ] as Project[],
+      quote: '“When someone from the team contacts me, I first refer them to Buddy, and increasingly it turns out that this is sufficient.”',
+      quoteBy: 'Magdalena Królczyk, administration, PragmatIQ',
+      hardTitle: 'What was hard',
+      hard: 'Personal data and confidential information stopped two of the finance team’s ideas. Some processes did not need AI at all. Finding time for testing was hard too.',
+      lessonTitle: 'What it means for your company',
+      lesson: 'Start with one process in one department. Measure it. The rest of the team is best convinced by a colleague for whom it already works.',
+      ctaTitle: 'Want to see where AI could help your team?',
+      mailto: 'mailto:info@kunkeconsulting.pl?subject=Question%20about%20AI%20for%20our%20company',
+      pdf: '/Kunke%20Consulting%20Use%20Case%20AI%20in%20a%20Law%20Firm%20English%20Translation%202025.pdf',
+      pdfLabel: 'Full report, PDF, 15 pages',
+      client: 'The client’s perspective (PL)',
+      back: '← Back to homepage',
+      home: '/en/',
+    }
+  : {
+      metaTitle: 'Wdrożenie AI w kancelarii prawnej: PragmatIQ | ^Kunke Consulting',
+      description:
+        'Osiem projektów AI w kancelarii prawnej PragmatIQ w Poznaniu, dział po dziale: co zadziałało, co nie i dlaczego. Jedenaście osób, od maja do października 2025.',
+      eyebrow: 'Case study · Kancelaria prawna · 2025',
+      title: 'Pół roku AI w kancelarii PragmatIQ w Poznaniu',
+      lead: 'Od maja do października 2025 jedenaście osób z kancelarii prawnej sprawdzało, gdzie AI naprawdę pomaga. Osiem projektów, siedem zakończonych sukcesem lub częściowym sukcesem, jeden niezrealizowany. Opisujemy wszystkie.',
+      numbersLabel: 'Projekt w liczbach',
+      numbers: [
+        ['11', 'osób w zespole'],
+        ['8', 'projektów'],
+        ['7', 'z sukcesem, także częściowym'],
+        ['6', 'miesięcy'],
+      ],
+      projectsTitle: 'Co powstało, dział po dziale',
+      results: { success: 'sukces', partial: 'częściowy sukces', stopped: 'niezrealizowany' } as Record<Result, string>,
+      projects: [
+        { team: 'Finanse', text: 'Narzędzie porównuje płatności kartą z dokumentami i wskazuje brakujące. Drugie weryfikuje opłaty skarbowe i sądowe z systemem księgowym.', result: 'success' },
+        { team: 'Księgowość', text: 'AI jako druga para oczu przy obliczeniach. Zadziałało dopiero z nowszym modelem, wcześniejsze testy nie dały oczekiwanych wyników.', result: 'success' },
+        { team: 'Administracja', text: 'M365 Buddy odpowiada na proste pytania o Microsoft 365. Wyraźnie mniej próśb o pomoc.', result: 'success' },
+        { team: 'Podatki: narzędzia', text: 'Zespół sprawdził, z czego naprawdę korzysta, i wybrał dwa narzędzia: NotebookLM i Perplexity.', result: 'success' },
+        { team: 'Prawo spółek (KSH)', text: 'Listy kontrolne dopasowane do rodzaju dokumentu oraz notatki i ustalenia ze spotkań, za zgodą uczestników.', result: 'success' },
+        { team: 'Marketing', text: 'Analiza kilkudziesięciu raportów o widoczności strony naraz i szybsze teksty reklam.', result: 'success' },
+        { team: 'Podatki: dokumenty', text: 'Modele robiły zbyt wiele błędów w schematycznych dokumentach. Wybraliśmy klasyczne programowanie.', result: 'partial' },
+        { team: 'Wspólnicy: LinkedIn', text: 'Treści nadal brzmiały jak AI, a to ryzyko dla reputacji. Kancelaria będzie szukać innych zastosowań w tym obszarze.', result: 'stopped' },
+      ] as Project[],
+      quote: '„Gdy ktoś z zespołu się do mnie zgłasza, najpierw odsyłam go do Buddy’ego i coraz częściej okazuje się, że to wystarcza.”',
+      quoteBy: 'Magdalena Królczyk, administracja, PragmatIQ',
+      hardTitle: 'Co było trudne',
+      hard: 'Dane osobowe i informacje poufne zatrzymały dwa pomysły działu finansów. Część procesów wcale nie potrzebowała AI. Trudno było też znaleźć czas na testy.',
+      lessonTitle: 'Co z tego dla Twojej firmy',
+      lesson: 'Zacznij od jednego procesu w jednym dziale. Zmierz go. Resztę zespołu najlepiej przekona kolega, któremu to już działa.',
+      ctaTitle: 'Chcesz sprawdzić, gdzie AI pomoże u Was?',
+      mailto: 'mailto:info@kunkeconsulting.pl?subject=Zapytanie%20o%20AI%20dla%20firmy',
+      pdf: '/Raport-AI-w-PragmatIQ.pdf',
+      pdfLabel: 'Cały raport, PDF, 13 stron',
+      client: 'Perspektywa klienta',
+      back: '← Strona główna',
+      home: '/',
+    };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: copy.title,
+  description: copy.description,
+  inLanguage: lang,
+  datePublished: PUBLISHED,
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: 'Błażej Kunke' },
+  publisher: { '@type': 'Organization', name: 'Kunke Consulting', url: 'https://kunkeconsulting.pl/' },
+  about: { '@type': 'Organization', name: 'PragmatIQ', url: 'https://pragmatiq.pl/' },
+};
+---
+<BlogShell
+  lang={lang}
+  title={copy.metaTitle}
+  description={copy.description}
+  canonicalUrl={url}
+  ogType="article"
+  alternateUrl={otherPath}
+  alternateLabel={en ? 'Polski' : 'English'}
+  blog={false}
+  current={path}
+  tracking={true}
+>
+  <Fragment slot="head">
+    {buildHreflangLinks(path, Astro.site!).map(link => <link rel="alternate" {...link} />)}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <article class="kc-cs">
+    <header class="kc-cs-hero">
+      <div class="kc-cs-top">
+        <p class="kc-eyebrow">{copy.eyebrow}</p>
+        <span class="kc-cs-logo" role="img" aria-label="PragmatIQ, kancelaria prawna"></span>
+      </div>
+      <h1>{tidy(copy.title)}</h1>
+      <p class="kc-cs-lead">{tidy(copy.lead)}</p>
+    </header>
+
+    <dl class="kc-cs-numbers" aria-label={copy.numbersLabel}>
+      {copy.numbers.map(([value, label]) => (
+        <div><dt>{tidy(label)}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
+
+    <section aria-labelledby="kc-cs-projects">
+      <h2 id="kc-cs-projects">{copy.projectsTitle}</h2>
+      <ul class="kc-cs-projects">
+        {copy.projects.map(project => (
+          <li>
+            <h3>{project.team}</h3>
+            <p>{tidy(project.text)}</p>
+            <span class={`kc-cs-result kc-cs-${project.result}`}>{copy.results[project.result]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <figure class="kc-cs-quote">
+      <blockquote>{tidy(copy.quote)}</blockquote>
+      <figcaption>{copy.quoteBy}</figcaption>
+    </figure>
+
+    <div class="kc-cs-two">
+      <section aria-labelledby="kc-cs-hard">
+        <h2 id="kc-cs-hard">{copy.hardTitle}</h2>
+        <p>{tidy(copy.hard)}</p>
+      </section>
+      <section aria-labelledby="kc-cs-lesson">
+        <h2 id="kc-cs-lesson">{copy.lessonTitle}</h2>
+        <p>{tidy(copy.lesson)}</p>
+      </section>
+    </div>
+
+    <section class="kc-cs-end" aria-labelledby="kc-cs-cta">
+      <h2 id="kc-cs-cta">{tidy(copy.ctaTitle)}</h2>
+      <div class="kc-cs-cta">
+        <a class="kc-btn" href={copy.mailto}>info@kunkeconsulting.pl</a>
+        <a href={copy.pdf} type="application/pdf">{copy.pdfLabel}</a>
+        <a href={CLIENT_POST} hreflang="pl" rel="noopener">{copy.client}</a>
+      </div>
+    </section>
+
+    <p class="kc-cs-back"><a href={copy.home}>{copy.back}</a></p>
+  </article>
+</BlogShell>
+
+<style is:global>
+  .kc-cs {
+    max-width: var(--kc-wrap);
+    margin: 0 auto;
+    padding: 72px var(--kc-gut) 96px;
+  }
+
+  .kc-cs-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  /* The client's own wordmark, drawn in the page's ink so it holds on both
+     the light and the dark ground. */
+  .kc-cs-logo {
+    flex: none;
+    width: 176px;
+    aspect-ratio: 700 / 132;
+    background: var(--kc-ink);
+    -webkit-mask: url('/images/pragmatiq-wordmark.webp') center / contain no-repeat;
+    mask: url('/images/pragmatiq-wordmark.webp') center / contain no-repeat;
+  }
+
+  .kc-cs h1 {
+    margin: 26px 0 24px;
+    max-width: 20ch;
+    font-size: clamp(36px, 5.6vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.033em;
+    font-weight: 500;
+    color: var(--kc-ink);
+    text-wrap: balance;
+  }
+
+  .kc-cs-lead {
+    margin: 0;
+    max-width: 38em;
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--kc-body);
+    text-wrap: pretty;
+  }
+
+  .kc-cs h2 {
+    margin: 0 0 20px;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.024em;
+    font-weight: 500;
+    color: var(--kc-ink);
+    text-wrap: balance;
+  }
+
+  .kc-cs-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: 52px 0 80px;
+    border-block: 1px solid var(--kc-rule-14);
+  }
+
+  .kc-cs-numbers > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 24px 0;
+  }
+
+  .kc-cs-numbers dd {
+    margin: 0;
+    font-size: 50px;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: var(--kc-green);
+  }
+
+  .kc-cs-numbers dt {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--kc-muted);
+  }
+
+  .kc-cs-projects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--kc-rule-14);
+  }
+
+  .kc-cs-projects li {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) 160px;
+    gap: 6px 32px;
+    align-items: start;
+    padding: 22px 0;
+    border-top: 1px solid var(--kc-rule-14);
+  }
+
+  .kc-cs-projects h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--kc-ink);
+  }
+
+  .kc-cs-projects p {
+    margin: 0;
+    max-width: 36em;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--kc-body);
+    text-wrap: pretty;
+  }
+
+  .kc-cs-result {
+    justify-self: end;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .kc-cs-success { background: #d6eadf; color: #0a4731; }
+  .kc-cs-partial { background: #fbeab4; color: #5b4300; }
+  .kc-cs-stopped { background: #f3d9d3; color: #7a2413; }
+
+  .kc-cs-quote {
+    margin: 80px 0;
+    padding: 52px 56px;
+    border-radius: 22px;
+    background: #0a4731;
+    color: #faf9f6;
+  }
+
+  .kc-cs-quote blockquote {
+    margin: 0;
+    max-width: 30em;
+    font-size: 27px;
+    line-height: 1.42;
+    letter-spacing: -0.016em;
+    text-wrap: pretty;
+  }
+
+  .kc-cs-quote figcaption {
+    margin-top: 22px;
+    font-size: 16px;
+    color: rgba(250, 249, 246, 0.78);
+  }
+
+  .kc-cs-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+  }
+
+  .kc-cs-two p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--kc-body);
+    text-wrap: pretty;
+  }
+
+  .kc-cs-end {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--kc-rule-14);
+  }
+
+  .kc-cs-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    font-size: 16px;
+  }
+
+  .kc-cs-cta .kc-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 26px;
+  }
+
+  .kc-cs-cta a:not(.kc-btn) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .kc-cs-back {
+    margin: 56px 0 0;
+    font-size: 16px;
+  }
+
+  /* ---------- dark ---------- */
+
+  :root[data-theme='dark'] .kc-cs :is(h1, h2, blockquote) {
+    font-family: Georgia, serif;
+    font-weight: 400;
+  }
+
+  :root[data-theme='dark'] .kc-cs-numbers dd { color: var(--kc-brass); }
+  :root[data-theme='dark'] .kc-cs-quote { background: #08301f; color: #f7f0e5; }
+  :root[data-theme='dark'] .kc-cs-success { background: #12402c; color: #bfe6cf; }
+  :root[data-theme='dark'] .kc-cs-partial { background: #453816; color: #f0d999; }
+  :root[data-theme='dark'] .kc-cs-stopped { background: #4c241c; color: #f3c5ba; }
+
+  /* ---------- narrow screens ---------- */
+
+  @media (max-width: 760px) {
+    .kc-cs { padding-top: 40px; padding-bottom: 72px; }
+    .kc-cs-top { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
+    .kc-cs-logo { width: 148px; }
+    .kc-cs h1 { margin-top: 18px; }
+    .kc-cs-lead { font-size: 18px; }
+    .kc-cs h2 { font-size: 25px; }
+    .kc-cs-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 36px 0 56px; }
+    .kc-cs-numbers > div { padding: 18px 0; }
+    .kc-cs-numbers > div:nth-child(n + 3) { border-top: 1px solid var(--kc-rule-14); }
+    .kc-cs-numbers dd { font-size: 42px; }
+    .kc-cs-projects li { grid-template-columns: minmax(0, 1fr) auto; }
+    .kc-cs-projects p { grid-column: 1 / -1; grid-row: 2; }
+    .kc-cs-quote { margin: 56px 0; padding: 30px 24px; border-radius: 18px; }
+    .kc-cs-quote blockquote { font-size: 21px; }
+    .kc-cs-two { grid-template-columns: 1fr; gap: 40px; }
+    .kc-cs-two p { font-size: 17px; }
+    .kc-cs-end { margin-top: 56px; padding-top: 36px; }
+    .kc-cs-cta { flex-direction: column; align-items: stretch; }
+    .kc-cs-cta .kc-btn { justify-content: center; }
+    .kc-cs-cta a:not(.kc-btn) { display: flex; align-items: center; min-height: 44px; }
+  }
+
+  @media print {
+    .kc-header, .kc-footer, .kc-cs-back, .kc-consent-panel { display: none !important; }
+  }
+</style>

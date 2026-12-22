@@ -56,6 +56,7 @@ const localizedRoutes: Record<string, LocalizedRouteMap> = {
   },
   // The two addresses differ beyond the /en prefix, so the English page is
   // found by its own URL rather than by this key -- see findRouteMap.
+  '/case-study/pragmatiq': { pl: '/case-study/pragmatiq/', en: '/en/case-study/pragmatiq/' },
   '/jak-pracujemy': { pl: '/jak-pracujemy/', en: '/en/how-we-work/' },
 };
 
