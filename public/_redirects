@@ -131,6 +131,22 @@ https://kunkeconsulting.netlify.app/*  https://kunkeconsulting.pl/:splat  301!
 /blog/podejrzane-aplikacje-ktore-udaja-chatgpt  /blog/aplikacje-ktore-tylko-udaja-chatgpt/  301!
 /blog/podejrzane-aplikacje-ktore-udaja-chatgpt/  /blog/aplikacje-ktore-tylko-udaja-chatgpt/  301!
 
+# Four posts from 2024-2025 taken down on 2026-12-22: two sold workshops that are
+# over, one was Excel tips, one was keywords rather than an article. The first two
+# lead to the offer, the others to the blog. See docs/archived-pages-2026-12.md.
+/blog/warsztaty-ai  /  301!
+/blog/warsztaty-ai/  /  301!
+/blog/workshop-2025  /  301!
+/blog/workshop-2025/  /  301!
+/blog/excel-tips  /blog/  301!
+/blog/excel-tips/  /blog/  301!
+/blog/ai-changing-consulting  /blog/  301!
+/blog/ai-changing-consulting/  /blog/  301!
+
+# The recruiting page, taken down the same day after four months on hold.
+/talent  /en/  301!
+/talent/  /en/  301!
+
 # No index of case studies yet, only the one page. Temporary on purpose, so this
 # address can become a real page once there are two. See docs/case-study.md.
 /case-study  /  302!

@@ -15,7 +15,7 @@ lines without removing any. The one thing light mode gains is the toggle itself,
 which has to exist in both themes to switch back.
 
 **Homepages only.** The blog, `BaseLayout` pages (`privacy-policy`,
-`availability`), `/talent/`, `/ai-info/` and `/verify.html` are all still
+`availability`), `/ai-info/` and `/verify.html` are all still
 light-only. A visitor who turns the light off on the homepage and then opens the
 blog gets a light page. Extending it means repeating the token block in
 `BlogShell.astro` and in `global.css` — see "If this is ever extended" below.

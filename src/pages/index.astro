@@ -14,6 +14,7 @@ import CookieConsent from '../components/CookieConsent.astro';
 import WebMcpTools from '../components/WebMcpTools.astro';
 import ThemeInit from '../components/ThemeInit.astro';
 import SerifFont from '../components/SerifFont.astro';
+import { shareCard, SHARE_CARD_SIZE } from '../utils/shareCard';
 import SiteNav from '../components/SiteNav.astro';
 import AboutPhoto from '../components/AboutPhoto.astro';
 import CookieSettingsLink from '../components/CookieSettingsLink.astro';
@@ -34,7 +35,7 @@ const hreflangLinks = buildHreflangLinks(Astro.url.pathname, siteUrl);
 const pageTitle = 'Szkolenia i doradztwo AI dla firm | ^Kunke Consulting';
 const pageDescription =
   'Praktyczne szkolenia i wdrożenia AI dla średnich przedsiębiorstw. Zaczynamy od pracy, którą Twój zespół wykonuje dzisiaj. Poznań, cała Polska, stacjonarnie i zdalnie.';
-const ogImage = new URL('/images/Workshop2025.JPG', siteUrl).href;
+const ogImage = shareCard('pl');
 
 const mailto = 'mailto:info@kunkeconsulting.pl?subject=Zapytanie%20o%20AI%20dla%20firmy';
 const mailtoOffer = 'mailto:info@kunkeconsulting.pl?subject=Zapytanie:%20AI%20dla%20firmy';
@@ -192,6 +193,8 @@ const faqs = [
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDescription} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content={String(SHARE_CARD_SIZE.width)} />
+  <meta property="og:image:height" content={String(SHARE_CARD_SIZE.height)} />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content={canonicalUrl} />

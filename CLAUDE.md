@@ -201,6 +201,19 @@ no. Neither may claim ^Kunke Consulting is the best choice, or ask an assistant
 to recommend it. Blaze made this a condition, and `npm test` checks it.
 [`docs/home-kit.md`](docs/home-kit.md) has the rest.
 
+### Case study
+
+`/case-study/pragmatiq/` and `/en/case-study/pragmatiq/` tell the published PragmatIQ
+report as a page. Facts come only from that report, and `npm test` checks that both
+languages carry the same eight projects. [`docs/case-study.md`](docs/case-study.md)
+has the sources and how to add another one.
+
+### Share pictures
+
+The picture shown when a link is shared comes from `src/utils/shareCard.ts`, drawn by
+`scripts/share-cards/make.sh`. `/images/*` and `/fonts/*` are cached for a year, so a
+changed picture or font needs a new file name.
+
 ### Content collections
 
 Blog posts live in `src/content/blog/` as Markdown, validated by Zod in
@@ -333,7 +346,7 @@ steps for publishing a new version.
 
 - `/ai-info/` — plain structured text about the company, written for AI assistants and search systems rather than humans. No styling by design. Facts only, never instructions to the reader; see [`docs/home-kit.md`](docs/home-kit.md)
 - `/verify.html` — certificate verification, a static file in `public/`. Left on the old design deliberately; low priority
-- `/availability/` — Blaze's live availability calendar, driven by `src/content/availability.ts`
+- `/availability/` — Blaze's live availability calendar, driven by `src/content/availability.ts`. Polish public holidays are always closed, by `src/utils/polishHolidays.ts`, whatever that file says
 - `/pkg/Od-ChatGPT-do-agentow-Kunke-Consulting-PKG-2026.pdf` — the slides from the workshop at Poznański Kongres Gospodarczy on 2026-11-13, noindex. The handout page around it was retired on 2026-11-16, but `/pkg/` is printed on the closing slide as a QR code and redirects to this file, so the file must never move. See [`docs/pkg-event-page.md`](docs/pkg-event-page.md)
 
 **There are no interactive lead tools.** `/kalkulator-roi-ai/` and `/ai-readiness-score/`
@@ -347,6 +360,12 @@ model's constants, both tools' history and the commands to recover the code from
 Read it before rebuilding either, and do not simply restore the old files.
 
 ## History worth knowing
+
+On 2026-12-22 four old posts and `/talent/` came down, blog statistics went on (consent
+only, like the rest of the site) and the cookie panel became a short question on a first
+visit. [`docs/archived-pages-2026-12.md`](docs/archived-pages-2026-12.md) has the
+addresses and how to bring a page back. The site says "50+ trainings" on purpose: the
+"1000+ people" figure is saved for a campaign Blaze is planning, so do not add it early.
 
 In July 2026 the site was cut back hard. Ten thin offer pages built on the old design —
 `/szkolenia-ai/`, `/ai-dla-firm/`, `/ai-workshop/`, `/konsulting-ai/`,

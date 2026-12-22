@@ -91,7 +91,7 @@ The "60+ workshops, 500+ people" figures come from slide 4 of the deck.
   language link in the header is a plain link.
 - **No analytics and no cookie banner.** On a phone the banner would cover the
   download button. The number that matters is form submissions. To add
-  analytics, include `ConsentMode` and `CookieConsent` the way `/talent` does.
+  analytics, include `ConsentMode` and `CookieConsent` the way `BlogShell.astro` does.
 - **The download is not gated.** Nobody has to fill in the form or tick a
   consent to get the slides. A consent demanded in exchange for the file would
   not be freely given, so it would not be worth much.

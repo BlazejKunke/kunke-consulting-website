@@ -1,6 +1,7 @@
 ---
-// Basic consent mode. Only pages that already had analytics opt in to loading
-// GTM. The blog and 404 expose settings without adding analytics to those pages.
+// Basic consent mode. Pages with tracking load GTM only after the visitor says
+// yes. The blog joined them on 2026-12-22, so Blaze can see whether it brings
+// anyone in. The 404 page offers the settings without loading analytics.
 interface Props { tracking?: boolean; }
 const { tracking = true } = Astro.props;
 ---

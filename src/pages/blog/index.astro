@@ -3,6 +3,7 @@
 // "Blog ^Kunke Consulting.dc.html", sharing the homepage's palette, type stack
 // and chrome via BlogShell.
 
+import { shareCard } from '../../utils/shareCard';
 import { getCollection } from 'astro:content';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
 import MilestoneGraphic from '../../components/MilestoneGraphic.astro';
@@ -55,7 +56,7 @@ const hreflangLinks = buildHreflangLinks('/blog/', siteUrl);
 const pageTitle = 'Blog o praktycznym AI dla firm | ^Kunke Consulting';
 const pageDescription =
   'Notatki z wdrożeń AI, testy nowych modeli i wnioski z warsztatów. O tym, co realnie działa w polskich firmach, i o tym, co zostało w pilotażu.';
-const ogImage = new URL('/images/Workshop2025.JPG', siteUrl).href;
+const ogImage = shareCard('pl');
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -91,6 +92,7 @@ const blogSchema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   ogImage={ogImage}
+  tracking={true}
 >
   <Fragment slot="head">
     {hreflangLinks.map(({ hreflang, href }) => (

@@ -9,6 +9,7 @@
 // the preview Blaze approved on 2026-12-22. See docs/case-study.md.
 import BlogShell from './BlogShell.astro';
 import { buildHreflangLinks } from '../utils/locales';
+import { shareCard } from '../utils/shareCard';
 
 interface Props { lang: 'pl' | 'en'; }
 const { lang } = Astro.props;
@@ -113,6 +114,7 @@ const jsonLd = {
   '@type': 'Article',
   headline: copy.title,
   description: copy.description,
+  image: shareCard(en ? 'pragmatiq-en' : 'pragmatiq-pl'),
   inLanguage: lang,
   datePublished: PUBLISHED,
   mainEntityOfPage: url,
@@ -127,6 +129,7 @@ const jsonLd = {
   description={copy.description}
   canonicalUrl={url}
   ogType="article"
+  ogImage={shareCard(en ? 'pragmatiq-en' : 'pragmatiq-pl')}
   alternateUrl={otherPath}
   alternateLabel={en ? 'Polski' : 'English'}
   blog={false}

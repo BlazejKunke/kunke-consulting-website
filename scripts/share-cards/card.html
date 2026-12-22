@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- The picture shown when someone shares a link to the site, drawn at 1200x630.
+     Run scripts/share-cards/make.sh to redraw all four after changing the text. -->
+<html><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; width: 1200px; height: 630px; background: #0a4731; color: #faf9f6; font-family: 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: 660px 1fr; overflow: hidden; }
+.text { padding: 58px 40px 54px 64px; display: flex; flex-direction: column; }
+b { font-size: 30px; font-weight: 600; }
+h1 { font-size: 64px; line-height: 1.05; letter-spacing: -0.032em; font-weight: 500; margin: auto 0; }
+p { margin: 0; font-size: 26px; color: #cfe0d6; }
+.photo { background: url('../../public/images/warsztat-ai-firmy-rodzinne-2026-1.jpg') 46% 50% / cover; }
+.logo { background: #f3f1ea; display: grid; place-items: center; }
+.logo img { width: 360px; filter: brightness(0); opacity: 0.92; }
+</style></head>
+<body><div class="text"><b>^Kunke Consulting</b><h1></h1><p></p></div><div id="side"></div>
+<script>
+const cards = {
+  pl: ['Szkolenia i doradztwo AI dla polskich firm', 'Ponad 50 szkoleń · Poznań', 'photo'],
+  en: ['AI training and advisory for companies', 'More than 50 trainings · Poznań, Poland', 'photo'],
+  'pragmatiq-pl': ['Pół roku AI w&nbsp;kancelarii prawnej', 'Case study · 8 projektów, dział po dziale', 'logo'],
+  'pragmatiq-en': ['Six months of AI at a law firm', 'Case study · 8 projects, team by team', 'logo'],
+};
+const [title, line, side] = cards[location.hash.slice(1)];
+document.querySelector('h1').innerHTML = title;
+document.querySelector('p').textContent = line;
+document.getElementById('side').className = side;
+if (side === 'logo') document.getElementById('side').innerHTML = '<img src="../../public/images/pragmatiq-wordmark.webp">';
+</script></body></html>

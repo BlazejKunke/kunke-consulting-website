@@ -4,6 +4,7 @@
 // title band, an overlapping hero image, a single measured column of prose, an
 // author card and a "read next" row, all on the homepage's design tokens.
 
+import { shareCard } from '../../utils/shareCard';
 import { getCollection, getEntry, render } from 'astro:content';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
 import { articleTranslation } from '../../utils/locales';
@@ -35,7 +36,7 @@ const absoluteHeroImage = heroImage
   ? heroImage.startsWith('http')
     ? heroImage
     : `https://kunkeconsulting.pl${heroImage}`
-  : 'https://kunkeconsulting.pl/images/Workshop2025.JPG';
+  : shareCard(isEnglish ? 'en' : 'pl');
 
 const canonicalUrl = `https://kunkeconsulting.pl/blog/${slug}/`;
 const blogIndexUrl = isEnglish ? '/en/blog/' : '/blog/';
@@ -127,6 +128,7 @@ const articleSchema = {
   description={post.data.description}
   canonicalUrl={canonicalUrl}
   ogImage={absoluteHeroImage}
+  tracking={true}
   ogType="article"
   alternateUrl={alternateUrl}
   alternateLabel={alternateLabel}

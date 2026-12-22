@@ -11,6 +11,7 @@ import CookieConsent from '../../components/CookieConsentEn.astro';
 import WebMcpTools from '../../components/WebMcpTools.astro';
 import ThemeInit from '../../components/ThemeInit.astro';
 import SerifFont from '../../components/SerifFont.astro';
+import { shareCard, SHARE_CARD_SIZE } from '../../utils/shareCard';
 import SiteNav from '../../components/SiteNav.astro';
 import AboutPhoto from '../../components/AboutPhoto.astro';
 import CookieSettingsLink from '../../components/CookieSettingsLink.astro';
@@ -31,7 +32,7 @@ const hreflangLinks = buildHreflangLinks(Astro.url.pathname, siteUrl);
 const pageTitle = 'Practical AI training and advisory for business | ^Kunke Consulting';
 const pageDescription =
   'Practical AI training and implementation for mid-sized companies. We start with the work your team does today. Poznań, all of Poland, in person and remote.';
-const ogImage = new URL('/images/Workshop2025.JPG', siteUrl).href;
+const ogImage = shareCard('en');
 
 const mailto = 'mailto:info@kunkeconsulting.pl?subject=AI%20enquiry';
 const mailtoOffer = 'mailto:info@kunkeconsulting.pl?subject=Enquiry:%20AI%20for%20my%20company';
@@ -189,6 +190,8 @@ const faqs = [
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDescription} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content={String(SHARE_CARD_SIZE.width)} />
+  <meta property="og:image:height" content={String(SHARE_CARD_SIZE.height)} />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content={canonicalUrl} />

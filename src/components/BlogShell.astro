@@ -10,6 +10,7 @@
 // The design's dark green PL/EN utility strip and four-column footer were
 // dropped in favour of the homepage chrome (Blaze's call, July 2026).
 
+import { isShareCard, shareCard, SHARE_CARD_SIZE } from '../utils/shareCard';
 import ThemeInit from './ThemeInit.astro';
 import SiteNav from './SiteNav.astro';
 import CookieConsent from './CookieConsent.astro';
@@ -33,7 +34,7 @@ interface Props {
   current?: string;
 }
 
-const { lang, title, description, canonicalUrl, ogImage = 'https://kunkeconsulting.pl/images/blazej-kunke-hero.jpg', ogType = 'website', current, alternateUrl, alternateLabel, blog = true, tracking = false, noindex = false } = Astro.props;
+const { lang, title, description, canonicalUrl, ogImage = shareCard(lang), ogType = 'website', current, alternateUrl, alternateLabel, blog = true, tracking = false, noindex = false } = Astro.props;
 
 const isEnglish = lang === 'en';
 const blogIndexUrl = isEnglish ? '/en/blog/' : '/blog/';
@@ -83,6 +84,8 @@ const copy = isEnglish
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
+  {isShareCard(ogImage) && <meta property="og:image:width" content={String(SHARE_CARD_SIZE.width)} />}
+  {isShareCard(ogImage) && <meta property="og:image:height" content={String(SHARE_CARD_SIZE.height)} />}
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content={canonicalUrl} />

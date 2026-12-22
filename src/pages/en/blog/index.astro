@@ -3,6 +3,7 @@
 // the Claude Design project "Blog ^Kunke Consulting.dc.html". Keep the two in
 // sync. Article pages themselves are shared and live under /blog/<slug>/.
 
+import { shareCard } from '../../../utils/shareCard';
 import { getCollection } from 'astro:content';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import MilestoneGraphic from '../../../components/MilestoneGraphic.astro';
@@ -54,7 +55,7 @@ const hreflangLinks = buildHreflangLinks('/en/blog/', siteUrl);
 const pageTitle = 'Practical AI for business | ^Kunke Consulting Blog';
 const pageDescription =
   'Field notes from AI rollouts, tests of new models, and lessons from workshops. What actually works inside companies, and what stayed stuck in a pilot.';
-const ogImage = new URL('/images/Workshop2025.JPG', siteUrl).href;
+const ogImage = shareCard('en');
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -90,6 +91,7 @@ const blogSchema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   ogImage={ogImage}
+  tracking={true}
 >
   <Fragment slot="head">
     {hreflangLinks.map(({ hreflang, href }) => (
