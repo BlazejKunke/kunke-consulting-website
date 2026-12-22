@@ -18,3 +18,10 @@ Bringing a page back means removing its two lines from `public/_redirects` as we
 because those rules win over the page.
 
 Left up on purpose, not on his list: `grow-your-business` and `winning-team`.
+
+## The essay translation
+
+`/blog/maszyny-czulej-troski/` used to carry a full Polish translation of Dario
+Amodei's essay "Machines of Loving Grace". The same day it became a short summary
+with a link to the original, at the same address; Blaze approved the text. The
+translation is in `fdab8ad`. Do not put it back without the author's permission.
