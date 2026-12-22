@@ -14,6 +14,16 @@ export const isAvailabilityProtectedDate = (date: string) => {
     || availabilityProtectedRanges.some(range => date >= range.start && date <= range.end);
 };
 
+// Inclusive date ranges that never show as fully free, added only at Blaze's
+// explicit request. A free day inside one reads as partially available; a taken
+// day stays taken. The daily refresh must keep these.
+export const availabilityLimitedRanges: Array<{ start: string; end: string }> = [
+  { start: '2027-01-01', end: '2027-01-15' },
+];
+
+export const isAvailabilityLimitedDate = (date: string) =>
+  availabilityLimitedRanges.some(range => date >= range.start && date <= range.end);
+
 export const availability = {
   updatedAt: '2026-12-22',
   checkedAt: '2026-12-22T05:04:16.949Z',

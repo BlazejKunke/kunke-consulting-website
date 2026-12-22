@@ -1,4 +1,4 @@
-import { availability, isAvailabilityWorkingDay, isAvailabilityProtectedDate, type AvailabilityStatus } from '../content/availability.ts';
+import { availability, isAvailabilityWorkingDay, isAvailabilityProtectedDate, isAvailabilityLimitedDate, type AvailabilityStatus } from '../content/availability.ts';
 import { getMonthDays } from './availabilityWindow.ts';
 import { isPolishPublicHoliday } from './polishHolidays.ts';
 
@@ -8,8 +8,9 @@ export const getAvailabilityStatus = (date: string): AvailabilityStatus | null =
   if (!isAvailabilityWorkingDay(date) || isAvailabilityProtectedDate(date) || isPolishPublicHoliday(date)) return 'unavailable';
   const status = availability.days[date];
   if (!status) return null;
-  // Saturdays can be partially available, but never a full working day.
-  return new Date(`${date}T12:00:00Z`).getUTCDay() === 6 && status === 'available'
+  // Saturdays, and ranges Blaze asked to keep light, are never a full free day.
+  const isSaturday = new Date(`${date}T12:00:00Z`).getUTCDay() === 6;
+  return status === 'available' && (isSaturday || isAvailabilityLimitedDate(date))
     ? 'partially-available' : status;
 };
 

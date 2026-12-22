@@ -63,3 +63,21 @@ test('Polish public holidays are never offered, whatever the snapshot says', asy
     availability.days['2027-03-29'] = original;
   }
 });
+
+test('1-15 January 2027 never shows as fully free, even after a calendar refresh', async () => {
+  const { getAvailabilityStatus, getAvailableDays } = await import('../src/utils/availabilityMonth.ts');
+  const dates = Array.from({ length: 16 }, (_, i) => `2027-01-${String(i + 1).padStart(2, '0')}`);
+  const original = Object.fromEntries(dates.map(date => [date, availability.days[date]]));
+  try {
+    for (const date of dates) availability.days[date] = 'available';
+    for (const date of ['2027-01-04', '2027-01-08', '2027-01-15']) {
+      assert.equal(getAvailabilityStatus(date), 'partially-available', date);
+    }
+    assert.deepEqual(getAvailableDays(['2027-01']).filter(date => date <= '2027-01-15'), []);
+    assert.equal(getAvailabilityStatus('2027-01-06'), 'unavailable', 'a holiday stays closed');
+    availability.days['2027-01-14'] = 'unavailable';
+    assert.equal(getAvailabilityStatus('2027-01-14'), 'unavailable', 'a taken day stays taken');
+  } finally {
+    Object.assign(availability.days, original);
+  }
+});
