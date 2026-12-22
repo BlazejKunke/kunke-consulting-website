@@ -83,8 +83,9 @@ every step is restated in parchment-alpha. The design works to three steps
 
 - **Serif headings** — Newsreader 400 on `h1`, `h2`, `h3`, FAQ questions,
   pull-quotes and the stat numerals. Body, eyebrows and prices stay on Helvetica
-  and the mono stack. Loaded from Google Fonts, already allowed by the CSP in
-  `public/_headers`; the font binaries are only fetched when a rule actually
+  and the mono stack. Served from `public/fonts/`
+  since 2026-12-22 (`src/components/SerifFont.astro`), so the homepage contacts
+  Google only after a visitor agrees to analytics; the font binaries are only fetched when a rule actually
   renders text in the family, so a light-mode visitor does not download them.
 - **Paper grain** — one fixed, tiled SVG noise layer at `opacity: .16`. It must
   stay `position: fixed`: sized to the document it repaints the whole page on

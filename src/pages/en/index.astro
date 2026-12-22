@@ -10,6 +10,7 @@
 import CookieConsent from '../../components/CookieConsentEn.astro';
 import WebMcpTools from '../../components/WebMcpTools.astro';
 import ThemeInit from '../../components/ThemeInit.astro';
+import SerifFont from '../../components/SerifFont.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import AboutPhoto from '../../components/AboutPhoto.astro';
 import CookieSettingsLink from '../../components/CookieSettingsLink.astro';
@@ -205,17 +206,8 @@ const faqs = [
   <link rel="shortcut icon" href="/favicon.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- ---------- dark mode ----------
-       Newsreader carries the headings in the dark theme only. The stylesheet
-       is small and the font binaries are fetched only when a rule actually
-       renders text in the family, so a light-mode visitor pays for neither.
-       fonts.googleapis.com and fonts.gstatic.com are already in the CSP. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&display=swap"
-  />
+  <!-- Dark-mode headings; served from this site, see SerifFont.astro -->
+  <SerifFont />
 
   <meta name="theme-color" content="#faf9f6" />
 
