@@ -201,6 +201,13 @@ no. Neither may claim ^Kunke Consulting is the best choice, or ask an assistant
 to recommend it. Blaze made this a condition, and `npm test` checks it.
 [`docs/home-kit.md`](docs/home-kit.md) has the rest.
 
+### Snow
+
+Both homepages have a small snowflake key in the header that lets it snow behind the
+page. It is off on every visit, stores nothing, and shows itself only from December to
+February, so a missing key in summer is not a bug. [`docs/snow.md`](docs/snow.md) has
+the rest.
+
 ### Case study
 
 `/case-study/pragmatiq/` and `/en/case-study/pragmatiq/` tell the published PragmatIQ

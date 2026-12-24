@@ -1,0 +1,223 @@
+---
+// Winter only: a snowflake key in the homepage header that lets it snow behind
+// the page. Off on every visit until somebody presses it, and never stored.
+// The key shows itself from December to February and hides for the rest of the
+// year, so nobody has to remember to take it down. See docs/snow.md.
+interface Props { lang?: 'pl' | 'en'; }
+const { lang = 'pl' } = Astro.props;
+const label = lang === 'en' ? 'Let it snow' : 'Niech pada śnieg';
+---
+<button type="button" class="kc-snow-toggle" data-snow-toggle aria-pressed="false" aria-label={label} title={label} hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 2.5v19M3.77 7.25l16.46 9.5M3.77 16.75l16.46-9.5" />
+    <path d="M9.6 4.4 12 6.6l2.4-2.2M9.6 19.6l2.4-2.2 2.4 2.2M4.2 10.3l3.1-.98-.68-3.18M19.8 13.7l-3.1.98.68 3.18M4.2 13.7l3.1.98-.68 3.18M19.8 10.3l-3.1-.98.68-3.18" />
+  </svg>
+</button>
+<script is:inline>
+  // Inline, so the key is there from the first paint and the menu never jumps.
+  (function () {
+    var month = new Date().getMonth();
+    if (month === 11 || month < 2) document.querySelector('[data-snow-toggle]').hidden = false;
+  })();
+</script>
+<style is:global>
+  .kc-snow-toggle {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--kc-muted);
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .kc-snow-toggle[hidden] { display: none; }
+  .kc-snow-toggle svg { width: 20px; height: 20px; transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .kc-snow-toggle:hover { background: var(--kc-rule-08); color: var(--kc-ink); }
+  /* A sixth of a turn lands a snowflake exactly where it started. */
+  .kc-snow-toggle:hover svg, .kc-snow-toggle[aria-pressed='true'] svg { transform: rotate(60deg); }
+  .kc-snow-toggle[aria-pressed='true'] { background: var(--kc-rule-10); color: var(--kc-ink); }
+  .kc-snow-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  :root[data-theme='dark'] .kc-snow-toggle[aria-pressed='true'] { color: var(--kc-brass); }
+
+  /* Moon and snowflake read as one pair, not as two loose keys. */
+  .kc-snow-toggle:not([hidden]) ~ .kc-theme-toggle { margin-left: -14px; }
+
+  /* Behind everything: z-index -1 paints above the page ground and below all
+     text, cards and photographs, so the snow never sits on anything readable.
+     The colour is read by the script, one per theme. */
+  .kc-snow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: #86a9b3;
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+
+  .kc-snow[data-on] { opacity: 1; }
+  /* Pale flakes on a dark ground are the colour of the text, so they sit back. */
+  :root[data-theme='dark'] .kc-snow { color: #e6edf0; }
+  :root[data-theme='dark'] .kc-snow[data-on] { opacity: 0.6; }
+  :root[data-view='robot'] .kc-snow { display: none; }
+
+  @media (max-width: 600px) { .kc-snow-toggle:not([hidden]) ~ .kc-theme-toggle { margin-left: -4px; } }
+  @media (prefers-reduced-motion: reduce) { .kc-snow-toggle, .kc-snow-toggle svg, .kc-snow { transition: none; } }
+  @media print { .kc-snow { display: none; } }
+</style>
+<script>
+  interface Flake {
+    x: number;
+    y: number;
+    /** 0 is far away (small, slow, faint), 1 is close. */
+    depth: number;
+    /** Where the flake is in its side-to-side sway, and in its slow spin. */
+    phase: number;
+    crystal: boolean;
+  }
+
+  const button = document.querySelector<HTMLButtonElement>('[data-snow-toggle]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const flakes: Flake[] = [];
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let last = 0;
+  let stopTimer = 0;
+
+  canvas.className = 'kc-snow';
+  canvas.setAttribute('aria-hidden', 'true');
+
+  const draw = () => {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, height);
+
+    for (const flake of flakes) {
+      const x = flake.x + Math.sin(flake.phase) * (6 + flake.depth * 12);
+      ctx.globalAlpha = 0.3 + flake.depth * 0.5;
+
+      if (!flake.crystal) {
+        ctx.beginPath();
+        ctx.arc(x, flake.y, 1 + flake.depth * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+        continue;
+      }
+
+      const arm = 5 + flake.depth * 5;
+      ctx.save();
+      ctx.translate(x, flake.y);
+      ctx.rotate(flake.phase * 0.4);
+      ctx.beginPath();
+      for (let i = 0; i < 6; i += 1) {
+        ctx.rotate(Math.PI / 3);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -arm);
+        ctx.moveTo(-arm * 0.28, -arm * 0.85);
+        ctx.lineTo(0, -arm * 0.58);
+        ctx.lineTo(arm * 0.28, -arm * 0.85);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  const paintColour = () => {
+    if (!ctx) return;
+    const colour = getComputedStyle(canvas).color;
+    ctx.fillStyle = colour;
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = 1.1;
+    ctx.lineCap = 'round';
+  };
+
+  const resize = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    // Resizing a canvas clears its drawing state, colours included.
+    ctx?.scale(ratio, ratio);
+    paintColour();
+
+    const wanted = Math.min(110, Math.max(28, Math.round((width * height) / 13000)));
+    flakes.length = Math.min(flakes.length, wanted);
+    while (flakes.length < wanted) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        depth: Math.random(),
+        phase: Math.random() * Math.PI * 2,
+        crystal: flakes.length % 4 === 0,
+      });
+    }
+    draw();
+  };
+
+  const fall = (now: number) => {
+    // Capped, so a tab left in the background does not come back to a jump.
+    const seconds = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    for (const flake of flakes) {
+      flake.y += (16 + flake.depth * 38) * seconds;
+      flake.phase += (0.35 + flake.depth * 0.45) * seconds;
+      if (flake.y > height + 14) {
+        flake.y = -14;
+        flake.x = Math.random() * width;
+      }
+    }
+    draw();
+    frame = window.requestAnimationFrame(fall);
+  };
+
+  // With reduced motion the snow hangs still: asked for, but not moving.
+  const run = () => {
+    window.cancelAnimationFrame(frame);
+    if (reduced.matches) return;
+    last = performance.now();
+    frame = window.requestAnimationFrame(fall);
+  };
+
+  const start = () => {
+    window.clearTimeout(stopTimer);
+    if (!canvas.isConnected) document.body.append(canvas);
+    resize();
+    canvas.toggleAttribute('data-on', true);
+    run();
+  };
+
+  // Fades out first, then leaves the page entirely, so snow that is off costs nothing.
+  const stop = () => {
+    canvas.toggleAttribute('data-on', false);
+    stopTimer = window.setTimeout(() => {
+      window.cancelAnimationFrame(frame);
+      canvas.remove();
+    }, reduced.matches ? 0 : 900);
+  };
+
+  button?.addEventListener('click', () => {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(on));
+    if (on) start();
+    else stop();
+  });
+
+  window.addEventListener('resize', () => { if (canvas.isConnected) resize(); });
+  reduced.addEventListener('change', () => { if (canvas.hasAttribute('data-on')) run(); });
+  new MutationObserver(() => {
+    if (!canvas.isConnected) return;
+    paintColour();
+    draw();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

@@ -16,6 +16,7 @@ import ThemeInit from '../components/ThemeInit.astro';
 import SerifFont from '../components/SerifFont.astro';
 import { shareCard, SHARE_CARD_SIZE } from '../utils/shareCard';
 import SiteNav from '../components/SiteNav.astro';
+import SnowToggle from '../components/SnowToggle.astro';
 import AboutPhoto from '../components/AboutPhoto.astro';
 import CookieSettingsLink from '../components/CookieSettingsLink.astro';
 import ConsentMode from '../components/ConsentMode.astro';
@@ -2083,7 +2084,9 @@ const faqs = [
   <a class="kc-skip" href="#top">Przejdź do treści</a>
   <div class="kc-lamplight" aria-hidden="true"></div>
 
-  <SiteNav lang="pl" alternateUrl="/en/" />
+  <SiteNav lang="pl" alternateUrl="/en/">
+    <SnowToggle lang="pl" />
+  </SiteNav>
 
   <main id="top">
     <RobotView lang="pl" />
