@@ -25,8 +25,8 @@ export const isAvailabilityLimitedDate = (date: string) =>
   availabilityLimitedRanges.some(range => date >= range.start && date <= range.end);
 
 export const availability = {
-  updatedAt: '2026-12-28',
-  checkedAt: '2026-12-28T05:05:57.994Z',
+  updatedAt: '2026-12-29',
+  checkedAt: '2026-12-29T05:05:10.105Z',
   days: {
     '2026-12-01': 'unavailable',
     '2026-12-02': 'unavailable',
@@ -85,7 +85,7 @@ export const availability = {
     '2027-01-24': 'unavailable',
     '2027-01-25': 'available',
     '2027-01-26': 'available',
-    '2027-01-27': 'available',
+    '2027-01-27': 'partially-available',
     '2027-01-28': 'available',
     '2027-01-29': 'available',
     '2027-01-30': 'unavailable',
